@@ -1,15 +1,9 @@
 # Build Your Own MLB CBA
 
-An independent sports economics research project and interactive CBA simulator. Explore how salary caps, payroll floors, luxury taxes and revenue sharing affect competitive balance, player compensation and club economics across all 30 MLB teams.
+Standalone interview edition of the full MLB economics research project. Original light split-screen interface; full site's current policy engine, benchmark-relative bargaining scores and constrained robust optimizer, using the fixed 2026 team baseline. No player analytics, transactions or front-office tools.
 
-This standalone interview edition restores the original R Shiny interface and the original econometric research models. It uses the 2026 team baseline (opening-day payroll, season win rate and attendance; estimated revenue) and November 19, 2026 policy assumptions, not a live transaction or bargaining feed. The original regression samples are unchanged. The Model 5A revenue estimate is prior-year revenue × exp(0.047417 + 0.156374 × log(attendance ratio) + 0.141378 × change in winning percentage). Observed win rates are centered at .500 for a common 162-game league schedule. Sources are stored in app/model5_2026_inputs.csv. Negotiation scores are illustrative model indices, not actual ratification probabilities.
+2026 payroll, winning and attendance are taken from the original research inputs. Model 5A estimates 2026 revenue. Win rates are centered to 2,430 league wins on a 162-game schedule; historical opening-day payroll is an illustrative CBT proxy. Historical regression samples remain unchanged. Policy assumptions reflect the November 23, 2026 reviewed snapshot; support indices are not ratification probabilities.
 
-## Run locally
-```r
-install.packages(c("shiny", "tidyverse", "plotly", "DT"))
-shiny::runApp("app")
-```
+Run locally: install shiny, tidyverse, plotly, DT and digest, then shiny::runApp("app"). Pages uses a validation-gated Shinylive export. Enable GitHub Actions in Settings → Pages if needed.
 
-Source: [original simulator](https://github.com/HSEcon/Build-Your-Own-MLB-CBA-Full/commit/9d55d547ee21c0c7aefd3ea0103f259f380688aa). Full baseball analytics project: [separate repository](https://github.com/HSEcon/Build-Your-Own-MLB-CBA-Full).
-
-GitHub Pages deployment is gated on model and export validation. If necessary, select GitHub Actions under Settings → Pages → Build and deployment.
+Full project: https://github.com/HSEcon/Build-Your-Own-MLB-CBA-Full
