@@ -1,0 +1,58 @@
+name: Validate and deploy standalone CBA simulator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::shiny
+            any::tidyverse
+            any::plotly
+            any::DT
+            any::shinylive
+      - name: Validate economic model
+        run: Rscript tests/model-smoke.R
+      - name: Export browser app
+        run: Rscript -e 'shinylive::export(appdir="app", destdir="site")'
+      - name: Verify export
+        run: |
+          test -s site/index.html
+          test -s site/app.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          files=json.loads(Path("site/app.json").read_text())
+          assert {"app.R","mlb_model1_project_data_2011_2025.csv","mlb_model2_project_data_2017_2025.csv"}.issubset({f["name"] for f in files})
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
