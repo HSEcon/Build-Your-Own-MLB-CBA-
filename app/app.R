@@ -831,6 +831,18 @@ ui <- fluidPage(
   ),
   
   tags$head(tags$style(HTML(".app-header {height:95px}.dashboard-panel{background:white;border:1px solid #ddd;padding:12px;margin:12px 0}.metric{min-height:105px}.support-label{display:flex;justify-content:space-between}.support-track{height:7px;background:#eee;margin:5px 0 12px}.support-fill{height:7px;background:#337ab7}.research-section{background:white;padding:14px;margin:12px 0;border:1px solid #ddd}.research-jump a{display:inline-block;margin:5px}.research-number,.eyebrow{display:none}.research-weights,.assumption-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.assumption-card{padding:12px;background:white;border:1px solid #ddd}.chart-legend span{margin-right:6px}.legend-gain{color:#25816b}.legend-loss{color:#b65b54}.legend-neutral{color:#718398}.nav-tabs{margin-bottom:12px}.preset-grid .btn{margin-bottom:5px}.research-finding{margin:10px 0}"))),
+
+  tags$head(tags$style(HTML("
+    #dashboard_tab {display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#fff;border:1px solid #dedfe2;border-radius:7px;padding:5px;margin:0 0 18px;}
+    #dashboard_tab>li {float:none;margin:0;}
+    #dashboard_tab>li>a {font-size:13px;font-weight:600;line-height:1.35;padding:9px 11px;margin:0;color:#535b64;border:1px solid transparent;border-radius:4px;white-space:nowrap;}
+    #dashboard_tab>li>a:hover {background:#f0f3f6;color:#245d91;border-color:transparent;}
+    #dashboard_tab>li.active>a,#dashboard_tab>li.active>a:focus,#dashboard_tab>li.active>a:hover {color:#245d91;background:#eaf1f7;border:1px solid #d8e4ef;}
+    #dashboard_tab .dropdown-menu {border-color:#dedfe2;border-radius:6px;padding:5px;min-width:210px;box-shadow:0 5px 15px rgba(0,0,0,.08);}
+    #dashboard_tab .dropdown-menu>li>a {font-size:13px;padding:9px 12px;border-radius:4px;}
+    #dashboard_tab .dropdown-menu>li.active>a {background:#eaf1f7;color:#245d91;}
+    @media (max-width:1200px) {#dashboard_tab>li>a {font-size:12px;padding:8px 8px;}}
+  "))),
   div(class="app-header",div(class="app-title","Build Your Own MLB CBA"),
       div(class="app-subtitle","2026 team data · CBA economics · 30 clubs")),
   fluidRow(class="dashboard-row",
@@ -1391,6 +1403,7 @@ ui <- fluidPage(
           DTOutput("team_table")
         ),
         
+        navbarMenu("Research",
         tabPanel(
           "How the Model Works",
           div(class="page-head",div(class="eyebrow","RESEARCH & BACKGROUND"),h2("How I Built the Model"),
@@ -1653,6 +1666,7 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
             tags$li(tags$a("The Baseball Cube: 2026 MLB season summary",href="https://www.thebaseballcube.com/content/mlb_summary/2026/",target="_blank")),
             tags$li(tags$a("Original full economic research project",href="https://github.com/HSEcon/Build-Your-Own-MLB-CBA-Full",target="_blank"))),
           p("The proposal assumptions reflect the November 23, 2026 reviewed snapshot. Negotiation indices are modeled comparisons, not probabilities."))
+        )
     ))
   )
 )
