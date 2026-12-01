@@ -41,7 +41,7 @@ jobs:
           import json
           from pathlib import Path
           files=json.loads(Path("site/app.json").read_text())
-          assert {"app.R","mlb_model1_project_data_2011_2025.csv","mlb_model2_project_data_2017_2025.csv"}.issubset({f["name"] for f in files})
+          assert {"app.R","mlb_model1_project_data_2011_2025.csv","mlb_model2_project_data_2017_2025.csv","model5_2026_inputs.csv"}.issubset({f["name"] for f in files})
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

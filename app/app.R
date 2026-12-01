@@ -138,27 +138,22 @@ historical_efficiency <- payroll_data %>%
     .groups = "drop"
   )
 
-base <- payroll_data %>%
-  filter(Year == 2025) %>%
-  transmute(
-    Team_ID,
-    Team_Name,
-    Payroll_M = Payroll_Opening_Day / 1000000,
-    Win_Pct
-  ) %>%
-  inner_join(
-    revenue_data %>%
-      filter(Year == 2025) %>%
-      select(
-        Team_ID,
-        Revenue_Millions
-      ),
-    by = "Team_ID"
-  ) %>%
-  left_join(
-    historical_efficiency,
-    by = "Team_ID"
-  )
+# 2026 observed team payroll, winning percentage and attendance; Model 5A revenue estimate.
+# Normalize recorded win rates to a common 162-game league schedule (2,430 wins).
+team_2026 <- read_csv("model5_2026_inputs.csv", show_col_types = FALSE)
+stopifnot(nrow(team_2026) == 30L, !anyDuplicated(team_2026$Team_ID),
+          all(team_2026$Payroll_2026_Dollars > 0), all(team_2026$Prior_Revenue_Millions > 0),
+          all(team_2026$Attendance_2026 > 0), all(team_2026$Prior_Attendance > 0))
+base <- team_2026 %>%
+  transmute(Team_ID, Team_Name,
+            Payroll_M = Payroll_2026_Dollars / 1000000,
+            Win_Pct = Win_Pct_2026 - mean(Win_Pct_2026) + 0.5,
+            Revenue_Millions = Prior_Revenue_Millions * exp(0.047417 +
+              0.156374 * log(Attendance_2026 / Prior_Attendance) +
+              0.141378 * (Win_Pct_2026 - Prior_Win_Pct))) %>%
+  left_join(historical_efficiency, by = "Team_ID")
+stopifnot(nrow(base) == 30L, all(is.finite(base$Revenue_Millions)),
+          all(is.finite(base$Avg_Historical_Efficiency)), abs(sum(base$Win_Pct)*162-2430)<1e-7)
 
 base_avg_payroll <- mean(base$Payroll_M)
 base_total_payroll <- sum(base$Payroll_M)
@@ -1168,7 +1163,7 @@ ui <- fluidPage(
     
     div(
       class = "app-subtitle",
-      "Independent sports economics research | 2025 team baseline | November 19, 2026 policy snapshot"
+      "Independent sports economics research | 2026 team baseline | November 19, 2026 policy snapshot" , tags$p(class="small-note", "2026 opening-day payroll and season win rates; 2026 revenue is a Model 5A estimate. Win rates are normalized to a 162-game league schedule. Historical regressions remain unchanged.")
     )
   ),
   
@@ -1509,7 +1504,7 @@ ui <- fluidPage(
               metric_card(
                 "Competitive Balance Change",
                 "balance_change",
-                "Percentage change in Win Total Spread relative to 2025. Positive means the spread becomes smaller and competitive balance improves."
+                "Percentage change in Win Total Spread relative to 2026. Positive means the spread becomes smaller and competitive balance improves."
               )
             ),
             
@@ -1530,7 +1525,7 @@ ui <- fluidPage(
               metric_card(
                 "Total Payroll Change",
                 "payroll_change",
-                "Change in combined MLB club payroll relative to the 2025 payroll baseline."
+                "Change in combined MLB club payroll relative to the 2026 payroll baseline."
               )
             ),
             
@@ -1747,7 +1742,7 @@ ui <- fluidPage(
               metric_card(
                 "Competitive Balance Change",
                 "best_balance_change",
-                "Positive means club records are closer together than the 2025 baseline."
+                "Positive means club records are closer together than the 2026 baseline."
               )
             ),
             
@@ -2132,7 +2127,7 @@ ui <- fluidPage(
             
             p(
               paste0(
-                "The 2025 baseline in this project is ",
+                "The 2026 baseline in this project is ",
                 fmt2(
                   baseline_win_spread
                 ),
@@ -2157,7 +2152,7 @@ ui <- fluidPage(
             ),
             
             p(
-              "Competitive Balance Change measures how much the spread of team records changes relative to the 2025 baseline."
+              "Competitive Balance Change measures how much the spread of team records changes relative to the 2026 baseline."
             ),
             
             p(
@@ -2169,7 +2164,7 @@ ui <- fluidPage(
             ),
             
             p(
-              "Example: +5.2% means the spread of predicted team wins is 5.2% smaller than it was in the 2025 baseline."
+              "Example: +5.2% means the spread of predicted team wins is 5.2% smaller than it was in the 2026 baseline."
             )
           ),
           
@@ -3532,7 +3527,7 @@ server <- function(
             Team_Name,
             "</b>",
             
-            "<br>2025 Payroll: $",
+            "<br>2026 Payroll: $",
             fmt1(
               Original_Payroll_M
             ),
@@ -3646,7 +3641,7 @@ server <- function(
       transmute(
         Club = Team_Name,
         
-        `2025 Payroll ($M)` =
+        `2026 Payroll ($M)` =
           round(
             Original_Payroll_M,
             1
@@ -3695,7 +3690,7 @@ server <- function(
       transmute(
         Club = Team_Name,
         
-        `2025 Payroll ($M)` =
+        `2026 Payroll ($M)` =
           round(
             Original_Payroll_M,
             1
@@ -3912,7 +3907,7 @@ server <- function(
             fmt1(
               m$competitive_balance_change
             ),
-            "% improvement in competitive balance versus 2025."
+            "% improvement in competitive balance versus 2026."
           )
         )
       
