@@ -1666,7 +1666,23 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
             tags$li(tags$a("The Baseball Cube: 2026 MLB season summary",href="https://www.thebaseballcube.com/content/mlb_summary/2026/",target="_blank")),
             tags$li(tags$a("Original full economic research project",href="https://github.com/HSEcon/Build-Your-Own-MLB-CBA-Full",target="_blank"))),
           p("The proposal assumptions reflect the November 23, 2026 reviewed snapshot. Negotiation indices are modeled comparisons, not probabilities."))
-        )
+        ),
+        tabPanel("About Me",
+          div(style="max-width:800px;margin:8px auto 30px;padding:24px 28px;background:#fff;border:1px solid #dedfe2;border-radius:8px;",
+            div(style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#657387;font-weight:600;","About the creator"),
+            h2("Economics, data and baseball"),
+            p(style="color:#536579;font-size:15px;","University of Washington | Economics"),
+            p("I'm an economics student at the University of Washington with a lifelong interest in baseball. I'm especially interested in how economic incentives, financial decisions and statistical analysis shape the way sports organizations operate."),
+            h3("Why I created this project"),
+            p("I wanted to combine my interest in baseball with what I've learned in economics and apply it to a real-world problem: how Major League Baseball can improve competitive balance while protecting player compensation and maintaining financially sustainable clubs. I developed this project to make the tradeoffs behind collective bargaining easier to understand and explore."),
+            h3("What I learned"),
+            p("Through this project, I've worked with historical data, econometric models, financial forecasting, sensitivity analysis and constrained optimization. I've used R and Shiny to turn the research into an interactive tool, with AI-assisted coding and testing support. The project emphasizes transparent assumptions and the limitations of model-based results."),
+            h3("Career interests"),
+            p("I'm interested in opportunities where I can apply economics, quantitative analysis and problem-solving to real business decisions, particularly in sports analytics, finance and economic research."),
+            h3("Explore my work"),
+            p(tags$a("GitHub portfolio",href="https://github.com/HSEcon",target="_blank",rel="noopener noreferrer"),"  |  ",
+              tags$a("CBA simulator",href="https://hsecon.github.io/Build-Your-Own-MLB-CBA-/",target="_blank",rel="noopener noreferrer"),"  |  ",
+              tags$a("Full baseball economics project",href="https://hsecon.github.io/Build-Your-Own-MLB-CBA-Full/",target="_blank",rel="noopener noreferrer"))))
     ))
   )
 )
