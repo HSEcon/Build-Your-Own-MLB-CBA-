@@ -1675,11 +1675,7 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
             h3("Why I created this website"),
             p("After taking an Economics of Sports class at UW, I wanted to create a project that would allow me to apply what I have learned in my economics classes to baseball. With the MLB CBA negotiations, I became interested in how different economic structures could improve competitive balance while also protecting player compensation. I used historical data to develop economic models and worked with AI coding tools to turn my research into an interactive website where users can create and compare different CBAs."),
             h3("My interests"),
-            p("Developing this website has also sparked my interest in product management, as I have enjoyed turning an idea into a product, introducing new features, and continuously improving the user experience. I hope to pursue a career where I can apply my background in economics and my interest in data analysis to help make business decisions. Outside of school, I enjoy going to baseball games and rock concerts in Seattle."),
-            h3("Explore my work"),
-            p(tags$a("GitHub portfolio",href="https://github.com/HSEcon",target="_blank",rel="noopener noreferrer"),"  |  ",
-              tags$a("CBA simulator",href="https://hsecon.github.io/Build-Your-Own-MLB-CBA-/",target="_blank",rel="noopener noreferrer"),"  |  ",
-              tags$a("Full baseball economics project",href="https://hsecon.github.io/Build-Your-Own-MLB-CBA-Full/",target="_blank",rel="noopener noreferrer"))))
+            p("Developing this website has also sparked my interest in product management, as I have enjoyed turning an idea into a product, introducing new features, and continuously improving the user experience. I hope to pursue a career where I can apply my background in economics and my interest in data analysis to help make business decisions. Outside of school, I enjoy going to baseball games and rock concerts in Seattle.")))
     ))
   )
 )
