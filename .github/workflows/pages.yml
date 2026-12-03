@@ -44,6 +44,45 @@ jobs:
           files=json.loads(Path("site/app.json").read_text())
           assert {"app.R","mlb_model1_project_data_2011_2025.csv","mlb_model2_project_data_2017_2025.csv","model5_2026_inputs.csv","scenario_accounting.R","bargaining_model.R","optimizer.R","research_validation.R"}.issubset({f["name"] for f in files})
           PY
+      - name: Verify current About Me and version browser bundle
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          bundle=Path("site/app.json")
+          files=json.loads(bundle.read_text())
+          app=next(f["content"] for f in files if f["name"]=="app.R")
+          source=Path("app/app.R").read_text()
+          assert 'tabPanel("About Me"' in app, "About Me missing"
+          assert "Explore my work" not in app, "Stale About Me section"
+          assert app.replace("\\r\\n","\\n").rstrip()==source.replace("\\r\\n","\\n").rstrip(), "Exported app.R differs from current source"
+          # Keep the public site URL and all other asset requests unchanged.
+          # Version only the internal app.json request to avoid old cached code.
+          rev=hashlib.sha256(bundle.read_bytes()).hexdigest()[:16]
+          index=Path("site/index.html")
+          html=index.read_text()
+          assert "</head>" in html
+          script="""<script>
+          (() => {
+            const original = window.fetch.bind(window);
+            const bundle = new URL('./app.json', document.baseURI);
+            window.fetch = (input, options) => {
+              if (typeof input === 'string' || input instanceof URL) {
+                const url = new URL(input, document.baseURI);
+                if (url.origin === bundle.origin && url.pathname === bundle.pathname) {
+                  url.searchParams.set('release', 'RELEASE_HASH');
+                  return original(url, {...options, cache: 'no-store'});
+                }
+              }
+              return original(input, options);
+            };
+          })();
+          </script>""".replace("RELEASE_HASH",rev)
+          # Classic script in head runs before deferred module scripts.
+          html=html.replace("<head>","<head>\\n"+script,1)
+          index.write_text(html)
+          print("Current About Me verified; app bundle",rev)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
