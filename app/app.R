@@ -844,7 +844,7 @@ ui <- fluidPage(
     @media (max-width:1200px) {#dashboard_tab>li>a {font-size:12px;padding:8px 8px;}}
   "))),
   div(class="app-header",div(class="app-title","Build Your Own MLB CBA"),
-      div(class="app-subtitle","2026 team data · CBA economics · 30 clubs")),
+      div(class="app-subtitle","2026 Team Data · CBA Economics · 30 Clubs")),
   fluidRow(class="dashboard-row",
       column(
       width = 4,
@@ -1090,7 +1090,7 @@ ui <- fluidPage(
         )
       ),
       
-      div(class="control-card",div(class="section-title","Research assumptions"),
+      div(class="control-card",div(class="section-title","Research Assumptions"),
         sliderInput("behavior_response","Club response to taxes",.5,1.5,1,step=.1),
         p(class="small-note","I use 1 as the standard behavioral response. You can change this to see how the results differ if clubs respond more or less to taxes."),
         p(class="small-note","The other research inputs are available in Model Assumptions.")
@@ -1115,7 +1115,7 @@ ui <- fluidPage(
           fluidRow(column(6,div(class="dashboard-panel",h3("Negotiation Summary"),uiOutput("result_support_bars"),
             p(class="small-note","I calculate these scores by comparing the economic results to the Current CBA and both proposals. They do not represent the probability of an agreement."))),
             column(6,div(class="dashboard-panel",h3("Economic Interpretation"),uiOutput("what_changed")))),
-          div(class="dashboard-panel",h3("Payroll inequality"),p("I use the Lorenz curve to measure payroll inequality by showing the cumulative share of payroll from the lowest to the highest-payroll clubs. The closer the curve is to the diagonal, the more equal the distribution of payroll is."),
+          div(class="dashboard-panel",h3("Payroll Inequality"),p("I use the Lorenz curve to measure payroll inequality by showing the cumulative share of payroll from the lowest to the highest-payroll clubs. The closer the curve is to the diagonal, the more equal the distribution of payroll is."),
             plotlyOutput("payroll_lorenz",height="280px"),p(class="small-note","To calculate the Gini coefficient, I divide the area between the Lorenz curve and the equality line by the total area below the equality line.")),
           h3("Additional Economic Results"),
           fluidRow(column(3,metric_card("Win Total Spread","win_spread","Standard deviation of predicted club wins.")),
@@ -1197,7 +1197,7 @@ ui <- fluidPage(
           h3("How MLBPA's Score Is Built"),
           
           DTOutput("mlbpa_components"),
-          h3("Bargaining score benchmark audit"),
+          h3("Bargaining Score Benchmark Audit"),
           p("For each indicator, I compare the results to the Current CBA, MLB and MLBPA scenarios using the same empirical assumptions. Each component score is based on these reference outcomes and does not represent an acceptance probability."),
           DTOutput("bargaining_benchmarks"),
           
@@ -1234,7 +1234,7 @@ ui <- fluidPage(
             class = "btn-primary"
           ),
           checkboxInput("lock_player_terms","Hold selected player pay and rights fixed",FALSE),
-          tags$details(tags$summary("Recommendation constraints"),p("You can still change the sliders freely, but I set limits on the optimizer to keep the CBAs realistic. It requires either a $220–300M salary cap starting no earlier than 2028 with a compatible floor, or a $220–325M CBT with a 10–60% tax. Lower thresholds range from $120–190M, there must be at least a $50M gap between the upper and lower thresholds, and a hard floor cannot exceed 80% of the cap. I based the revenue-sharing and compensation ranges on reported proposals rather than agreed legal terms. Equal media pooling is maintained."),p("I also limit the minimum salary to $0.78–1.5M, the pre-arbitration pool to $50–180M with sufficient funding, Super Two eligibility to 22–44%, the arbitration floor to $3M, the settlement bonus to 5% and the veteran bonus to $0.5M. Under every assumption tested, the direct leaguewide club effect cannot fall below −5% of league revenue and an individual club cannot fall below −15% of its own revenue. These limits are illustrative risk tolerances that I use in the model, not actual operating margins or a guarantee of solvency.")),
+          tags$details(tags$summary("Recommendation Constraints"),p("You can still change the sliders freely, but I set limits on the optimizer to keep the CBAs realistic. It requires either a $220–300M salary cap starting no earlier than 2028 with a compatible floor, or a $220–325M CBT with a 10–60% tax. Lower thresholds range from $120–190M, there must be at least a $50M gap between the upper and lower thresholds, and a hard floor cannot exceed 80% of the cap. I based the revenue-sharing and compensation ranges on reported proposals rather than agreed legal terms. Equal media pooling is maintained."),p("I also limit the minimum salary to $0.78–1.5M, the pre-arbitration pool to $50–180M with sufficient funding, Super Two eligibility to 22–44%, the arbitration floor to $3M, the settlement bonus to 5% and the veteran bonus to $0.5M. Under every assumption tested, the direct leaguewide club effect cannot fall below −5% of league revenue and an individual club cannot fall below −15% of its own revenue. These limits are illustrative risk tolerances that I use in the model, not actual operating margins or a guarantee of solvency.")),
           p(class="small-note","The goal is to find the highest support score among CBAs that meet the economic and contract requirements, then see how the agreement performs under different assumptions."),
           
           br(),
@@ -1243,7 +1243,7 @@ ui <- fluidPage(
           uiOutput("best_policy_box"),
           
           uiOutput("best_search_summary"),
-          h3("Alternative objectives"),
+          h3("Alternative Objectives"),
           DTOutput("optimizer_alternatives"),
           selectInput("best_objective","Choose a package to apply",choices=c("Run the search first"="1")),
           
@@ -1399,7 +1399,7 @@ ui <- fluidPage(
           
           selectInput("club_detail", "Explore a club", choices = setNames(base$Team_ID, base$Team_Name)),
           DTOutput("club_detail_table"),
-          h3("All club results"),
+          h3("All Club Results"),
           DTOutput("team_table")
         ),
         
@@ -1412,7 +1412,7 @@ ui <- fluidPage(
             tags$a(c("Question & data","Model 1","Model 2","Model 3","Model 4","Model 5A","Model 5B","Model 5C","Bargaining & optimization","Limitations")[i],href=paste0("#research-",i)))),
           research_section(1,"Research Question & Data","The main question I wanted to answer was how MLB could improve competitive balance while protecting player compensation and maintaining an efficient market for player labor.",
             div(class="model-flow",span(class="flow-box","Payroll"),span(class="flow-arrow","→"),span(class="flow-box","Winning"),span(class="flow-arrow","→"),span(class="flow-box","Revenue"),span(class="flow-arrow","→"),span(class="flow-box","CBA policy")),
-            h4("Data collection"),p("For Models 1 and 3, I collected team payroll and winning data from 2011–2025, which gave me 450 team-seasons before exclusions. For Model 2, I used team revenue and winning data from 2017–2025. I also collected 2026 payroll, wins and attendance for Model 5. I used team identifiers to connect the datasets and expressed the monetary values in millions of dollars."),
+            h4("Data Collection"),p("For Models 1 and 3, I collected team payroll and winning data from 2011–2025, which gave me 450 team-seasons before exclusions. For Model 2, I used team revenue and winning data from 2017–2025. I also collected 2026 payroll, wins and attendance for Model 5. I used team identifiers to connect the datasets and expressed the monetary values in millions of dollars."),
             p("I used relative payroll to account for growth in payroll across MLB. I excluded the shortened 2020 season from the Model 1 regression and excluded 2020–2021 from Model 2. I also omitted observations with missing lagged values. The Sources tab includes the dataset definitions and snapshot dates.")),
           research_section(2,"Model 1 — Payroll and Winning","The first relationship I wanted to analyze was the historical relationship between relative payroll and winning percentage.",
             formula_box("RelativePayroll_{it}=\\frac{Payroll_{it}}{\\overline{Payroll}_t},\\quad AdjustedPayroll_{it}=\\ln(RelativePayroll_{it})"),
@@ -1437,25 +1437,25 @@ ui <- fluidPage(
             p("For example, if a team with a $75M payroll were to spend an additional $25M, the model predicts roughly 1.28 gross wins compared to 0.42 for a team with a $250M payroll. The simulator also calculates payroll-weighted historical efficiency and marginal returns for teams that increase their payroll."),
             plotOutput("marginal_returns_plot",height="240px")),
           research_section(5,"Model 4 — CBA Policy Simulation","I used the relationships from Models 1–3 along with the financial and labor rules of the CBA to analyze how each team would be affected.",
-            h4("Step 1 — Revenue sharing and compensation"),
+            h4("Step 1 — Revenue Sharing and Compensation"),
             formula_box("MediaPool_i=Revenue_i\\times MediaShare\\times PoolRate"),
             formula_box("OrdinaryPool_i=(Revenue_i-MediaPool_i)\\times SharingRate"),
             formula_box("NetTransfer_i=\\overline{MediaPool}-MediaPool_i+\\overline{OrdinaryPool}-OrdinaryPool_i"),
             p("Revenue transfers are zero-sum, meaning that one team's gain in transferred revenue is another team's loss. I exclude pooled media revenue from ordinary revenue sharing. Since team-specific media revenue is unavailable, I made the assumed share adjustable."),
             formula_box("P_i^*=P_{i,base}+MinSalaryCost_i+ArbitrationCost_i+\\max(NetTransfer_i,0)\\times RequiredSpend"),
             p("To calculate the cost of increasing the minimum salary, I estimate the number of players in each service tier. For earlier arbitration, I use the assumed number of eligible players and the additional pay they would receive. I use a separate cohort to estimate the cost of an arbitration salary floor. These are gross costs before accounting for payroll-rule offsets."),
-            h4("Step 2 — Payroll rules"),
+            h4("Step 2 — Payroll Rules"),
             formula_box("Floor:\\ P_i'=\\max(P_i^*,Floor-Offset_i)"),
             formula_box("LowTax:\\ P_i'=P_i^*+\\max(Benchmark-P_i^*-Offset_i,0)\\times Response"),
             formula_box("Cap:\\ P_i'=\\min(P_i^*,Cap-Offset_i)"),
             formula_box("CBT:\\ P_i'=P_i^*-\\max(P_i^*+Offset_i-CBT,0)\\times Response"),
             p("I apply the lower payroll restrictions before the upper restrictions. To model how clubs respond to taxes, I multiply the tax rate by the behavioral multiplier and restrict the result to between 0 and 1. I hold the cash-to-CBT offset constant and do not apply the deferred 2028 salary cap and floor in 2027."),
-            h4("Step 3 — Winning and competitive balance"),
+            h4("Step 3 — Winning and Competitive Balance"),
             formula_box("Adjusted\\Delta WinPct_i=Raw\\Delta WinPct_i-\\overline{Raw\\Delta WinPct}"),
             formula_box("WinSpread=SD(162\\times PredictedWinPct_i)"),
             formula_box("BalanceChange=100\\times\\frac{Spread_{base}-Spread_{new}}{Spread_{base}}"),
             p("For every win there has to be a loss, so I center the predicted win changes to keep total expected wins constant. A positive change in competitive balance means that team records are becoming more similar. I use the payroll Gini coefficient separately to measure payroll inequality."),
-            h4("Step 4 — Player and club financial outcomes"),
+            h4("Step 4 — Player and Club Financial Outcomes"),
             formula_box("PlayerComp=\\sum_i P_i'+PrearbPool+SettlementBonuses+VeteranBonuses"),
             formula_box("DirectClubEffect_i=\\Delta Revenue_i+NetTransfer_i-\\Delta Payroll_i-\\Delta CentralBonuses_i"),
             p("I allocate the minimum qualifying bonuses within the pre-arbitration pool. The direct club effect does not include other operating expenses or tax settlement flows, so it should not be interpreted as profit. I report CBT and low-spending penalties separately. Changes to free agency and qualifying offers affect the bargaining scores but do not model individual roster decisions.")),
@@ -1472,33 +1472,33 @@ ui <- fluidPage(
             p("I use actual 2026 opening-day payroll and season records as the baseline and normalize winning percentages so that there are 2,430 total league wins. I center the predicted win changes from the payroll rules across all clubs. Since I want to measure the incremental impact of the CBA on attendance-linked revenue, I exclude the baseline growth intercept unless that research assumption is changed."),
             p("I use opening-day payroll as an illustrative proxy for CBT payroll. Since the simulator uses a fixed historical baseline, current contracts are not needed.")),
           research_section(9,"Bargaining & Optimization","My goal is to find the realistic CBA that maximizes the weaker side's modeled support while meeting the economic eligibility requirements.",
-            h4("Support scores based on economic comparisons"),
+            h4("Support Scores Based on Economic Comparisons"),
             formula_box("Score_j=100\\times\\operatorname{clip}\\left(\\frac{x_j-\\min(x_{j,ref})}{\\max(x_{j,ref})-\\min(x_{j,ref})},0,1\\right)"),
             p("I evaluate each reference scenario (Current CBA, MLB proposal and MLBPA proposal) under the same empirical assumptions. If the reference values are identical, the indicator receives a neutral score of 50. I set up the indicators so that a higher score represents a more favorable outcome. I based the weights on how much I assume each side values the different economic outcomes. These scores are not voting probabilities."),
-            div(class="research-weights",div(h4("MLB support"),tags$ul(tags$li("30% — Competitive balance and payroll equality"),tags$li("25% — Aggregate and worst-club financial effects"),tags$li("20% — Revenue equality and media pooling"),tags$li("25% — Cap and floor alignment"))),
-              div(h4("MLBPA support"),tags$ul(tags$li("30% — Total compensation"),tags$li("25% — Labor-market freedom and CBT exposure"),tags$li("15% — Early-career pay"),tags$li("20% — Arbitration, free agency and qualifying-offer rights"),tags$li("10% — Lower-revenue club spending and media pooling")))),
+            div(class="research-weights",div(h4("MLB Support"),tags$ul(tags$li("30% — Competitive balance and payroll equality"),tags$li("25% — Aggregate and worst-club financial effects"),tags$li("20% — Revenue equality and media pooling"),tags$li("25% — Cap and floor alignment"))),
+              div(h4("MLBPA Support"),tags$ul(tags$li("30% — Total compensation"),tags$li("25% — Labor-market freedom and CBT exposure"),tags$li("15% — Early-career pay"),tags$li("20% — Arbitration, free agency and qualifying-offer rights"),tags$li("10% — Lower-revenue club spending and media pooling")))),
             formula_box("Compromise=\\min(S_{MLB},S_{MLBPA})"),
             formula_box("Viability=\\operatorname{clip}[0.70\\min(S_M,S_P)+0.30(S_M+S_P)/2-0.40|S_M-S_P|,0,100]"),
-            h4("Finding the best agreement"),
+            h4("Finding the Best Agreement"),
             p("I start by comparing realistic CBA combinations and then refine the combinations with promising results. I test three estimates of payroll effects and three estimates of club responses. From these combinations, I choose the CBA with the highest support score that meets the economic requirements. I do not impose a minimum score."),
             p("For a CBA to qualify, its central and median changes in competitive balance and player compensation must be nonnegative, its bonus pool must be funded, and it must meet the illustrative club-cost limits. If CBAs have similar support scores, I use Model 3 to compare marginal returns to payroll. The model verifies the highest eligible score among the combinations it searches, not every possible slider value.")),
           research_section(10,"Validation & Limitations","It is important to understand what the model measures and what its limitations are.",
             p("I included the historical regressions and chronological holdout tests in the research code. For Model 1, I compare payroll-based predictions to predicting every team to finish .500 and using prior-year performance. Model 2 uses revenue benchmarks. I also check that the simulator includes all 30 clubs, that wins and transfers are zero-sum, that compensation is funded and that the optimizer finds the highest eligible score."),
             p("There are several limitations to my models. The regressions do not establish causal certainty, and the bargaining scores do not estimate ratification probabilities. I do not account for individual player performance, injuries, roster decisions, capacity constraints, complete operating costs or private financial records. I use estimated revenue and opening-day payroll as a proxy for CBT payroll. The purpose of the website is to compare the economic effects of different CBAs rather than predict which agreement will actually be reached.")),
-          h3("Regression results"),DTOutput("regression_table"),h3("Chronological holdout validation"),DTOutput("validation_table")
+          h3("Regression Results"),DTOutput("regression_table"),h3("Chronological Holdout Validation"),DTOutput("validation_table")
         ),
         tabPanel("Model Assumptions",
           div(class="page-head",div(class="eyebrow","RESEARCH & BACKGROUND"),h2("Model Assumptions"),p("I included these inputs so you can perform sensitivity analysis and see how the results change under different assumptions. They are not CBA provisions. Player counts and media shares are illustrative estimates rather than actual team-level records.")),
           div(class="assumption-grid",
-            div(class="assumption-card",h3("Minimum pay and pre-arbitration"),p("I use estimated full-season player counts to calculate the gross costs."),sliderInput("prearb_eligible","Estimated number of players eligible for the bonus pool per team",0,25,12,step=1),
+            div(class="assumption-card",h3("Minimum Pay and Pre-Arbitration"),p("I use estimated full-season player counts to calculate the gross costs."),sliderInput("prearb_eligible","Estimated number of players eligible for the bonus pool per team",0,25,12,step=1),
 sliderInput("min_players_under2","Estimated minimum-salary players with under 2 years of service",0,26,12,step=1),
 sliderInput("min_players_2plus","Estimated minimum-salary players with 2+ years of service",0,14,5,step=1)),
-            div(class="assumption-card",h3("Arbitration costs"),p("A $3M arbitration floor and an estimated $2M existing salary imply a $1M increase per affected player, before payroll offsets."),sliderInput("arbitration_payroll","Estimated salary of arbitration-eligible players per team ($M)",0,80,22,step=1),
+            div(class="assumption-card",h3("Arbitration Costs"),p("A $3M arbitration floor and an estimated $2M existing salary imply a $1M increase per affected player, before payroll offsets."),sliderInput("arbitration_payroll","Estimated salary of arbitration-eligible players per team ($M)",0,80,22,step=1),
 sliderInput("arb_candidates","Estimated players per team with 2 years of service",0,12,4,step=1),
 sliderInput("arb_raise","Estimated salary increase from earlier arbitration ($M/player)",0,8,2,step=0.25),
 sliderInput("arb_floor_players","Estimated players affected by an arbitration salary minimum",0,12,3,step=1),
 sliderInput("arb_floor_baseline","Estimated current salary of those players ($M)",0.78,5,2,step=0.01)),
-            div(class="assumption-card",h3("Media and economic coefficients"),p("The media revenue share is an assumption, while the regression coefficients are estimates from my research."),sliderInput("media_revenue_pct","Assumed media share of club revenue (%)",0,50,20,step=5),
+            div(class="assumption-card",h3("Media and Economic Coefficients"),p("The media revenue share is an assumption, while the regression coefficients are estimates from my research."),sliderInput("media_revenue_pct","Assumed media share of club revenue (%)",0,50,20,step=5),
 sliderInput("payroll_coef","Estimated effect of payroll on winning",0.005,0.06,0.0273665,step=0.0001),
 sliderInput("attendance_coef","Effect of winning on attendance (Model 5)",0,1.5,0.7638659,step=0.01),
 sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0.1,0.047417,step=0.001))
@@ -1511,10 +1511,10 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
           br(),
           
           h2("MLB CBA Terms"),
-          tags$details(class="model-details",tags$summary("Current CBA and bargaining proposals"),
+          tags$details(class="model-details",tags$summary("Current CBA and Bargaining Proposals"),
           tags$details(
             class = "model-details",
-            tags$summary("Current CBA — terms and assumptions"),
+            tags$summary("Current CBA — Terms and Assumptions"),
             p("Here are the Current CBA settings I use in the simulator. The results show what the model estimates using the selected baseline and simplified rules, not the actual financial results of the agreement."),
             p(class = "small-note", "I use a simplified CBT rate, and the revenue-sharing and player revenue-share inputs are modeling assumptions. This is not a complete legal summary of the CBA."),
             h3("Policy Settings"),
@@ -1526,9 +1526,9 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
 
           tags$details(
             class = "model-details",
-            tags$summary("MLB Proposal — terms and assumptions"),
+            tags$summary("MLB Proposal — Terms and Assumptions"),
             p("Last reviewed: November 23, 2026."),
-            h3("Reported proposal"),
+            h3("Reported Proposal"),
             p("2028: $258.2M cap and $180.2M floor, using CBT payroll. The current CBT and revenue-sharing system would continue in 2027."),
             p("2027: $1M minimum salary, $65M pre-arbitration pool, changes to free agency and draft compensation. MLB also proposed arbitration settlement and veteran bonuses."),
             p(tags$a("MLB — November 4", href = "https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target", target = "_blank", rel = "noopener noreferrer"), " | ", tags$a("MLB — November 23", href = "https://www.mlb.com/news/mlb-cba-proposal-minimum-salary-increase", target = "_blank", rel = "noopener noreferrer")),
@@ -1541,9 +1541,9 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
 
           tags$details(
             class = "model-details",
-            tags$summary("MLBPA Proposal — terms and assumptions"),
+            tags$summary("MLBPA Proposal — Terms and Assumptions"),
             p("Last reviewed: November 23, 2026."),
-            h3("Reported proposal"),
+            h3("Reported Proposal"),
             p("The union opposes a hard cap. Its opening proposal includes a $300M CBT threshold, a tax on spending below $150M, a $1.5M minimum salary and a $180M pre-arbitration pool."),
             p("The union proposed doubling Super Two eligibility from 22% to 44%, a $3M arbitration salary minimum, earlier free agency for certain players age 30 or older, removing qualifying-offer draft penalties and increasing support for lower-revenue clubs."),
             p(tags$a("MLB Trade Rumors — Super Two details",href="https://www.mlbtraderumors.com/2026/05/mlbpa-releases-details-of-collective-bargaining-proposal.html",target="_blank",rel="noopener noreferrer")),
@@ -1672,9 +1672,9 @@ sliderInput("revenue_growth","Estimated underlying revenue growth (Model 5)",0,0
             h2("Henry Sills"),
             p(style="color:#536579;font-size:15px;","Economics Major | University of Washington"),
             p("I am an economics major at the University of Washington and have a strong passion for baseball. I grew up playing baseball and have always been interested in the decisions that go into building a team, whether it is through drafting, free agency, trades, or extending players. One of the reasons I decided to major in economics was because I wanted to better understand the financial decisions teams make and the incentives behind them."),
-            h3("Why I created this website"),
+            h3("Why I Created This Website"),
             p("After taking an Economics of Sports class at UW, I wanted to create a project that would allow me to apply what I have learned in my economics classes to baseball. With the MLB CBA negotiations, I became interested in how different economic structures could improve competitive balance while also protecting player compensation. I used historical data to develop economic models and worked with AI coding tools to turn my research into an interactive website where users can create and compare different CBAs."),
-            h3("My interests"),
+            h3("My Interests"),
             p("Developing this website has also sparked my interest in product management, as I have enjoyed turning an idea into a product, introducing new features, and continuously improving the user experience. I hope to pursue a career where I can apply my background in economics and my interest in data analysis to help make business decisions. Outside of school, I enjoy going to baseball games and rock concerts in Seattle.")))
     ))
   )
