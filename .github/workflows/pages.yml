@@ -79,7 +79,8 @@ jobs:
           })();
           </script>""".replace("RELEASE_HASH",rev)
           # Classic script in head runs before deferred module scripts.
-          html=html.replace("<head>","<head>\\n"+script,1)
+          html=html.replace("<head>","<head>"+chr(10)+script,1)
+          assert "<head>"+chr(10)+"<script>" in html, "Invalid injected header"
           index.write_text(html)
           print("Current About Me verified; app bundle",rev)
           PY
